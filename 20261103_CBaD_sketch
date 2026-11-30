@@ -1,14 +1,13 @@
-//2026.11.19. Cherry Blossoms and Dandelions
+//2026.11.30. Cherry Blossoms and Dandelions
 
 //I remember how slow and weak your pulse was
-setcpm(60/4)
-
+setcpm(50/4)
 
 //these are the words which have no functions...
 //I am trying to reconnect. That's why I am constantly on the internet.
 //The whole world feels like you. I live like I am always swimming and breathing inside you.
 //Sound as a wave, light as a wave... it's always waves.
-$: note("<a2 e2 g2 c2>*2").s("triangle").lpf(1200)
+_$: note("<a2 e2 g2 c2>*2").s("triangle").lpf(1200)
   //You are a room with no doors.
   .room(0.3)
   //Your voices are always present.
@@ -17,25 +16,31 @@ $: note("<a2 e2 g2 c2>*2").s("triangle").lpf(1200)
   .pan("<0 1>*2")
   //It's echoed and disseminated, it comes back
   .delay(0.5)
+  //you were losing your gravity....
 
 //Breathe, breathe...
-_$: s("<~ hh oh [hh hh]>*8")
+$: s("<~ [hh hh] ~ [hh ~ hh hh hh]>*8")
   //Was it so hard for you to breathe?
   .gain(0.3) .delay(0.5)
   .bank("RolandTR808") 
+ //maybe it got harder and harder to breathe.
+
+
 //Beat by beat,
-_$: s("bd ~ bd ~") .bank("RolandTR808") .analyze(0)
-  //your own hearbeat is the only sound you hear in the room.
+$: s("bd ~ bd ~") .bank("RolandTR808") .analyze(0)
+  //your own hearbeat was the onl25.04sound you hear in the room.
   //you slowly fade out...
-  .lpf(slider(40, 40, 1000))
-  //in the "Room of one's own"  
+  .lpf(slider(20, 200))
+  //in the "room of one's own"  
   .room(1)
 
 //Count, count... From zero to zero.
 //But your life never went so linear as you thought it should be.
-_$: note("[0 1 3 5 7 6 4 2 3 4 2 5 6 7 1 0]*0.5") 
-  .s("sine") .scale("A4:minor") .gain(0.2) .room(1) .delay(0.2) .lpf(sine.range(5000, 200))
-_$: s("gm_pad_poly") .gain(0.2) .n(irand(10))
+_$: note("[0 1 3 5 7 6 4 2 3 5 1 3 4 7 1 0]*0.5") 
+  .s("sine") .scale("C4:mixolydian") .gain(0.2) .room(0) .delay(0.2) .lpf(sine.range(5000, 200))
+
+
+$: s("gm_pad_poly") .gain(0.2) .n(irand(12))
 //You tought me the vowels of the foreign language, that you never learned yourself.
   //it was never pronounced so perfectly with your tongue,
   //your tongue, harshly trained for your mother tongue,
@@ -45,19 +50,31 @@ _$: s("gm_pad_poly") .gain(0.2) .n(irand(10))
   //and yes, here I am.
   //speaking the vowels you taught me.
   .vowel("<a e i u o>*4")
+  .room(1)
+  //and then nobody could hear your voice speaking, inside the small room.
+
+//and your body turned so weak, at the end I could only feel your bones.
+$: s("kalimba") .gain(0.3) .segment(6) .delay(1)
+//maybe that was the only thing that you were feeling too.
+
+
+
+
 
 
 //The pastor reads: "Let there be Light"
 await initHydra({detectAudio: true})
 
+//define "a"
+a.show() 
 // --- 오디오 분석 설정 ---
 a.setBins(4)       // fft[0]=저음(킥) ... fft[3]=고음(하이햇)
 a.setSmooth(0.8)   // 값이 덜 튀게
-a.show()        // 주파수 대역 미터 보면서 조정할 때 켜기
+     // 주파수 대역 미터 보면서 조정할 때 켜기
 
 // --- 배경: 해질녘 분홍 하늘 ---
-gradient(0.8)
-  .color(0.8, 0.6, 0.9)
+gradient(0.8) //built-in object
+  .color(0.8, 0.6, 0.9) //attributes, settings for gradient
   .saturate(0.4)
   .out(o1)
 
