@@ -1,0 +1,49 @@
+// put on your headphones...
+// and press play!
+// written by Kylie Oh, notsun
+
+setcpm(150/4)
+
+let saw = s("sawtooth") 
+  .n("<0 3 6 2 4 6 1>*6")
+  .add("<[0,2,4] [1,3,5] [1,3,6] [1,4,7]>")
+  .room(1) .gain(0.5) .delay(0.5) .adsr(".1:.3:.2:.1")
+  
+let glass = s("gm_vibraphone")
+  .n(irand(10)) .segment(16)
+  .delay(1) .lpf(sine.range(100,10000)) .slow(4)
+  .pan("<0 1>")
+
+let beats = bank("RolandTR808")
+  .s("bd ~ ") .gain(0.5) .delay(3) .lpf(1000)
+
+$: arrange(
+  [4, saw],
+  [4, stack(saw, glass)],
+  [16, stack(saw, glass, beats)]
+)
+
+await initHydra()
+noise(140, 0.14)
+  .mult(noise(28, 0.08), 0.7)
+  .add(noise(2.2, 0.05).brightness(-0.25), 0.6)
+  .modulateScrollY(noise(4, 0.08), 0.5, 0.08)
+  .modulate(noise(12, 0.1), 0.1)
+  .add(
+    osc(35, 0, 0)
+      .thresh(0.95, 0.02)
+      .modulate(noise(5, 0.25), 0.32)
+      .rotate(() => Math.sin(time * 0.2) * 0.35)
+      .scrollY(() => time * 0.03),
+    0.45
+  )
+  .layer(
+    src(o0)
+      .scale(1.01)
+      .scrollY(0.004)
+      .luma(0.55, 0.25)
+  )
+  .saturate(0)
+  .contrast(1.6)
+  .brightness(-0.18)
+  .out(o0)
